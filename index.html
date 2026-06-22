@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Spring API Test</title>
+</head>
+
+<body>
+    <h1>Spring API Test</h1>
+
+    <button onclick="getUsers()">Kullanıcıları Getir</button>
+    <button onclick="createUser()">Kullanıcı Ekle</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        const API = "http://localhost:8080";
+
+        async function getUsers() {
+            const response = await fetch(`${API}/users`);
+            const data = await response.json();
+            document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function createUser() {
+            const response = await fetch(`${API}/users`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: "ahmet", email: "ahmet@gmail.com" })
+            });
+            const data = await response.json();
+            document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+
+</html>
