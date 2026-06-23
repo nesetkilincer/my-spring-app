@@ -29,4 +29,12 @@ public class Controller {
         return "The user with id " + id + " has been deleted";
     }
 
+    @PutMapping("/users/{id}")
+    public User updateUser(@PathVariable int id, @RequestBody User updatedUser) {
+        User user = userRepository.findById(id).orElseThrow();
+        user.setName(updatedUser.getName());
+        user.setEmail(updatedUser.getEmail());
+        return userRepository.save(user);
+    }
+
 }
